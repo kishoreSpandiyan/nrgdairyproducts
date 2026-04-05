@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order | NRG Dairy Products</title>
+    <meta name="description" content="Order fresh dairy products from NRG Dairy Products in Karur.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --order-bg: #f7faf8;
+            --order-card: #ffffff;
+            --order-muted: #64748b;
+            --order-line: #e2e8f0;
+            --order-strong: #0f1b3d;
+            --order-accent: #16a34a;
+            --order-accent-soft: #ecfdf3;
+            --order-warn: #f59e0b;
+            --order-danger: #dc2626;
+        }
+
+        .order-hero {
+            padding: 84px 0 128px;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(34, 197, 94, 0.2), transparent 28%),
+                radial-gradient(circle at 88% 0%, rgba(15, 27, 61, 0.14), transparent 32%),
+                linear-gradient(160deg, #0f1b3d 0%, #133f2a 100%);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .order-hero::before {
+            content: '';
+            position: absolute;
+            inset: auto -10% -120px -10%;
+            height: 190px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 52% 48% 0 0 / 100% 100% 0 0;
+            transform: rotate(-2deg);
+        }
+
+        .order-hero::after {
+            content: '';
+            position: absolute;
+            inset: auto -8% -95px -8%;
+            height: 180px;
+            background: var(--order-bg);
+            border-radius: 60% 40% 0 0 / 100% 100% 0 0;
+            transform: rotate(1.2deg);
+        }
+
+        .order-hero-inner {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .order-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 14px;
+            color: #bbf7d0;
+            border: 1px solid rgba(187, 247, 208, 0.35);
+            background: rgba(22, 163, 74, 0.18);
+        }
+
+        .order-hero h1 {
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            line-height: 1.15;
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+        }
+
+        .order-hero p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        .order-layout {
+            padding: 12px 0 90px;
+            background: var(--order-bg);
+        }
+
+        .order-layout .container {
+            max-width: 1440px;
+            padding: 0 18px;
+        }
+
+        .order-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 2.45fr) minmax(300px, 0.95fr);
+            gap: 18px;
+            align-items: start;
+        }
+
+        .order-panel,
+        .order-sidebar {
+            background: var(--order-card);
+            border: 1px solid var(--order-line);
+            border-radius: 18px;
+            box-shadow: 0 8px 28px rgba(15, 27, 61, 0.06);
+        }
+
+        .order-panel {
+            padding: 24px;
+        }
+
+        .order-panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .order-title {
+            font-size: 1.3rem;
+            color: var(--order-strong);
+            font-weight: 700;
+        }
+
+        .order-subtitle {
+            font-size: 0.87rem;
+            color: var(--order-muted);
+            margin-top: 4px;
+        }
+
+        .order-sort {
+            min-width: 190px;
+            border: 1px solid var(--order-line);
+            border-radius: 12px;
+            padding: 11px 12px;
+            font-family: inherit;
+            color: var(--order-strong);
+            background: #fff;
+            outline: none;
+        }
+
+        .order-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .order-chip {
+            border: 1px solid var(--order-line);
+            background: #fff;
+            color: var(--order-muted);
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .order-chip:hover {
+            border-color: #86efac;
+            color: var(--order-accent);
+            background: #f0fdf4;
+        }
+
+        .order-chip.active {
+            border-color: transparent;
+            color: #fff;
+            background: linear-gradient(135deg, #22c55e, #15803d);
+            box-shadow: 0 8px 18px rgba(22, 163, 74, 0.3);
+        }
+
+        .order-products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+            gap: 16px;
+        }
+
+        .order-product {
+            border: 1px solid var(--order-line);
+            border-radius: 16px;
+            overflow: hidden;
+            background: #fff;
+            transition: 0.25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .order-product:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(15, 27, 61, 0.1);
+            border-color: #bbf7d0;
+        }
+
+        .order-product-media {
+            position: relative;
+            height: 168px;
+            background: #f8fafc;
+            border-bottom: 1px solid #eef2f7;
+        }
+
+        .order-product-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .order-save-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 999px;
+            color: #065f46;
+            background: #d1fae5;
+            border: 1px solid #86efac;
+        }
+
+        .order-product-body {
+            padding: 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .order-category {
+            font-size: 0.68rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #166534;
+            font-weight: 700;
+        }
+
+        .order-name {
+            font-size: 1rem;
+            color: var(--order-strong);
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .order-rating {
+            font-size: 0.8rem;
+            color: var(--order-muted);
+        }
+
+        .order-rating .star {
+            color: var(--order-warn);
+            margin-right: 3px;
+        }
+
+        .order-unit {
+            font-size: 0.76rem;
+            color: #94a3b8;
+        }
+
+        .order-price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .order-price {
+            color: #0f172a;
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .order-old-price {
+            color: #94a3b8;
+            text-decoration: line-through;
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
+
+        .order-actions {
+            margin-top: auto;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+        }
+
+        .qty-control {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--order-line);
+            border-radius: 10px;
+            background: #f8fafc;
+            overflow: hidden;
+        }
+
+        .qty-control button {
+            width: 32px;
+            height: 34px;
+            border: none;
+            background: transparent;
+            color: #334155;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .qty-control button:hover {
+            background: #e2e8f0;
+        }
+
+        .qty-control span {
+            min-width: 30px;
+            text-align: center;
+            font-weight: 700;
+            color: #0f172a;
+            font-size: 0.88rem;
+        }
+
+        .btn-add {
+            border: none;
+            border-radius: 10px;
+            padding: 0 14px;
+            font-size: 0.83rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            cursor: pointer;
+            min-height: 34px;
+        }
+
+        .btn-add:hover {
+            filter: brightness(1.05);
+        }
+
+        .order-sidebar {
+            position: sticky;
+            top: 94px;
+            padding: 20px;
+            display: grid;
+            gap: 16px;
+        }
+
+        .block-title {
+            font-size: 1.03rem;
+            color: var(--order-strong);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .cart-list {
+            display: grid;
+            gap: 10px;
+            max-height: 260px;
+            overflow: auto;
+            padding-right: 4px;
+        }
+
+        .cart-empty {
+            border: 1px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 22px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 1fr auto auto auto;
+            gap: 8px;
+            align-items: center;
+            padding: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .cart-item-name {
+            font-size: 0.84rem;
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        .cart-item-meta,
+        .cart-item-price {
+            font-size: 0.78rem;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .cart-item-price {
+            color: #15803d;
+        }
+
+        .remove-item {
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            color: var(--order-danger);
+            background: #fee2e2;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .summary {
+            border-top: 1px solid var(--order-line);
+            padding-top: 12px;
+            display: grid;
+            gap: 8px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #334155;
+        }
+
+        .summary-row.total {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #0f172a;
+            border-top: 1px dashed #cbd5e1;
+            padding-top: 10px;
+        }
+
+        .delivery-form {
+            display: grid;
+            gap: 12px;
+        }
+
+        .delivery-form label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .delivery-form input,
+        .delivery-form select,
+        .delivery-form textarea {
+            width: 100%;
+            border: 1px solid var(--order-line);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: #0f172a;
+            background: #fff;
+            outline: none;
+            resize: vertical;
+        }
+
+        .delivery-form input:focus,
+        .delivery-form select:focus,
+        .delivery-form textarea:focus {
+            border-color: #86efac;
+            box-shadow: 0 0 0 4px rgba(134, 239, 172, 0.25);
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 13px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #16a34a, #0f766e);
+            cursor: pointer;
+        }
+
+        .btn-checkout:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-clear {
+            width: 100%;
+            border: 1px solid var(--order-line);
+            border-radius: 12px;
+            padding: 11px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #334155;
+            background: #f8fafc;
+            cursor: pointer;
+        }
+
+        .order-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1200;
+            padding: 20px;
+        }
+
+        .order-modal.active {
+            display: flex;
+        }
+
+        .order-modal-card {
+            width: min(560px, 100%);
+            max-height: 92vh;
+            overflow: auto;
+            border-radius: 16px;
+            background: #fff;
+            border: 1px solid #dbe3ee;
+            box-shadow: 0 24px 38px rgba(15, 27, 61, 0.2);
+            padding: 22px;
+        }
+
+        .modal-heading {
+            font-size: 1.2rem;
+            color: #0f172a;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .modal-order-id {
+            color: #64748b;
+            font-size: 0.86rem;
+            margin-bottom: 14px;
+        }
+
+        .modal-delivery {
+            background: var(--order-accent-soft);
+            border: 1px solid #bbf7d0;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 14px;
+            color: #14532d;
+            font-size: 0.86rem;
+            line-height: 1.6;
+        }
+
+        .modal-items {
+            display: grid;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .modal-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #eef2f7;
+            padding-bottom: 8px;
+            font-size: 0.9rem;
+            color: #334155;
+        }
+
+        .modal-summary {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px;
+            display: grid;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .modal-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #334155;
+        }
+
+        .modal-row.total {
+            padding-top: 8px;
+            border-top: 1px dashed #cbd5e1;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-actions button {
+            flex: 1;
+            border: none;
+            border-radius: 10px;
+            padding: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-print {
+            color: #fff;
+            background: #166534;
+        }
+
+        .btn-close {
+            color: #334155;
+            background: #e2e8f0;
+        }
+
+        @media (max-width: 1100px) {
+            .order-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .order-sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .order-panel {
+                padding: 16px;
+            }
+
+            .order-products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+                gap: 12px;
+            }
+
+            .split {
+                grid-template-columns: 1fr;
+            }
+
+            .order-hero {
+                padding: 72px 0 108px;
+            }
+
+            .order-layout .container {
+                padding: 0 12px;
+            }
+        }
+
+        @media print {
+            .order-modal {
+                position: static;
+                background: transparent;
+                display: block;
+                padding: 0;
+            }
+
+            .order-modal-card {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+            }
+
+            .modal-actions,
+            .navbar,
+            .footer,
+            .order-layout,
+            .order-hero {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="image/logo2.png" alt="NRG Dairy Products" class="nav-logo-img">
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html#home" class="nav-link">Home</a>
+                <a href="index.html#about" class="nav-link">About</a>
+                <a href="index.html#products" class="nav-link">Products</a>
+                <a href="order.html" class="nav-link active">Order</a>
+                <a href="feedback.html" class="nav-link">Feedback</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="nav-icon-btn" title="Cart" aria-label="Cart" onclick="scrollToCart()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="order-hero">
+        <div class="container order-hero-inner">
+            <span class="order-pill">Fresh From Nanthanur</span>
+            <h1>Professional Ordering Experience</h1>
+            <p>Choose products, adjust quantity instantly, and place your dairy order with a clean catalog-style layout.</p>
+        </div>
+    </section>
+
+    <section class="order-layout">
+        <div class="container order-grid">
+            <article class="order-panel">
+                <div class="order-panel-head">
+                    <div>
+                        <h2 class="order-title">Browse Products</h2>
+                        <p class="order-subtitle">Filter by category and sort by price or popularity.</p>
+                    </div>
+                    <select id="sortSelect" class="order-sort" aria-label="Sort products">
+                        <option value="popular">Most Popular</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                </div>
+
+                <div class="order-chips" id="categoryChips"></div>
+                <div class="order-products-grid" id="productsGrid"></div>
+            </article>
+
+            <aside class="order-sidebar" id="orderSidebar">
+                <section>
+                    <h3 class="block-title">Order Summary</h3>
+                    <div class="cart-list" id="cartList">
+                        <div class="cart-empty">Your cart is empty. Add products to begin.</div>
+                    </div>
+                    <div class="summary">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <strong>&#8377;<span id="subtotal">0</span></strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>GST (5%)</span>
+                            <strong>&#8377;<span id="gst">0</span></strong>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span>&#8377;<span id="total">0</span></span>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h3 class="block-title">Delivery Details</h3>
+                    <form id="deliveryForm" class="delivery-form">
+                        <div>
+                            <label for="fullName">Full Name</label>
+                            <input id="fullName" type="text" required placeholder="Enter your full name">
+                        </div>
+                        <div>
+                            <label for="phone">Phone Number</label>
+                            <input id="phone" type="tel" required placeholder="+91 XXXXX XXXXX">
+                        </div>
+                        <div>
+                            <label for="address">Address</label>
+                            <textarea id="address" rows="3" required placeholder="Street, area, city, pincode"></textarea>
+                        </div>
+                        <div class="split">
+                            <div>
+                                <label for="deliveryDate">Date</label>
+                                <input id="deliveryDate" type="date" required>
+                            </div>
+                            <div>
+                                <label for="deliveryTime">Time</label>
+                                <select id="deliveryTime" required>
+                                    <option value="">Select</option>
+                                    <option>6 AM - 8 AM</option>
+                                    <option>8 AM - 10 AM</option>
+                                    <option>4 PM - 6 PM</option>
+                                    <option>6 PM - 8 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="notes">Notes</label>
+                            <input id="notes" type="text" placeholder="Gate code, landmark, delivery notes">
+                        </div>
+                        <button type="button" id="checkoutBtn" class="btn-checkout" onclick="placeOrder()" disabled>Place Order &amp; View Bill</button>
+                        <button type="button" class="btn-clear" onclick="clearCart()">Clear Cart</button>
+                    </form>
+                </section>
+            </aside>
+        </div>
+    </section>
+
+    <div class="order-modal" id="billModal" aria-hidden="true">
+        <div class="order-modal-card">
+            <h2 class="modal-heading">Order Bill</h2>
+            <p class="modal-order-id">Order ID: <strong id="orderId">NRG00000</strong></p>
+
+            <div class="modal-delivery" id="modalDelivery"></div>
+            <div class="modal-items" id="modalItems"></div>
+
+            <div class="modal-summary">
+                <div class="modal-row"><span>Subtotal</span><strong>&#8377;<span id="billSubtotal">0</span></strong></div>
+                <div class="modal-row"><span>GST (5%)</span><strong>&#8377;<span id="billGst">0</span></strong></div>
+                <div class="modal-row"><span>Delivery</span><strong>FREE</strong></div>
+                <div class="modal-row total"><span>Total</span><span>&#8377;<span id="billTotal">0</span></span></div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-print" onclick="window.print()">Print</button>
+                <button class="btn-close" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="nav-logo">
+                        <img src="image/logo2.png" alt="NRG Dairy Products" class="nav-logo-img">
+                    </a>
+                    <p>Delivering farm-fresh dairy products to your doorstep from Nanthanur, Karur since 2015.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="index.html#about">About Us</a>
+                    <a href="index.html#products">Products</a>
+                    <a href="order.html">Order</a>
+                    <a href="feedback.html">Feedback</a>
+                    <a href="index.html#contact">Contact</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Products</h4>
+                    <a href="index.html#products">Fresh Milk</a>
+                    <a href="index.html#products">Curd</a>
+                    <a href="index.html#products">Ghee</a>
+                    <a href="index.html#products">Paneer</a>
+                    <a href="index.html#products">Flavored Milk</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 NRG Dairy Products. All Rights Reserved. Made with care in Karur.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            { id: 1, name: 'Fresh Cow Milk', category: 'Milk', unit: '1 Litre', price: 58, oldPrice: 72, rating: 4.8, reviews: 124, image: 'image/order images/Fresh Milk.png', popularity: 9 },
+            { id: 2, name: 'Skimmed Milk', category: 'Milk', unit: '1 Litre', price: 48, oldPrice: 58, rating: 4.5, reviews: 88, image: 'image/order images/Skimmed milk.png', popularity: 7 },
+            { id: 3, name: 'Fresh Curd', category: 'Curd', unit: '1 Kg', price: 90, oldPrice: 110, rating: 4.7, reviews: 102, image: 'image/order images/curd.png', popularity: 8 },
+            { id: 4, name: 'Pure Ghee', category: 'Ghee', unit: '1 Kg', price: 950, oldPrice: 1100, rating: 4.9, reviews: 76, image: 'image/order images/Ghee.png', popularity: 10 },
+            { id: 5, name: 'White Butter', category: 'Butter', unit: '1 Kg', price: 600, oldPrice: 720, rating: 4.6, reviews: 53, image: 'image/order images/Butter.png', popularity: 7 },
+            { id: 6, name: 'Fresh Paneer', category: 'Paneer', unit: '1 Kg', price: 460, oldPrice: 540, rating: 4.8, reviews: 81, image: 'image/order images/Paneer.png', popularity: 8 },
+            { id: 7, name: 'Palkova', category: 'Sweets', unit: '1 Kg', price: 500, oldPrice: 590, rating: 4.7, reviews: 66, image: 'image/order images/palkova.jpg', popularity: 8 },
+            { id: 8, name: 'Ghee Palkova', category: 'Sweets', unit: '1 Kg', price: 650, oldPrice: 760, rating: 4.9, reviews: 44, image: 'image/order images/Ghee Palkova.png', popularity: 9 },
+            { id: 9, name: 'Buttermilk', category: 'Milk', unit: '1 Litre', price: 50, oldPrice: 62, rating: 4.4, reviews: 97, image: 'image/order images/Buttermilk.png', popularity: 6 }
+        ];
+
+        const GST_RATE = 0.05;
+        const cart = {};
+        let activeCategory = 'All';
+        let activeSort = 'popular';
+
+        const productsGrid = document.getElementById('productsGrid');
+        const categoryChips = document.getElementById('categoryChips');
+        const cartList = document.getElementById('cartList');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+
+        function formatMoney(value) {
+            return Math.round(value);
+        }
+
+        function getCategories() {
+            return ['All'].concat(Array.from(new Set(products.map(function (p) { return p.category; }))));
+        }
+
+        function renderCategories() {
+            categoryChips.innerHTML = getCategories().map(function (category) {
+                var isActive = category === activeCategory ? 'active' : '';
+                return '<button class="order-chip ' + isActive + '" onclick="setCategory(\'' + category + '\')">' + category + '</button>';
+            }).join('');
+        }
+
+        function getFilteredProducts() {
+            var filtered = products.filter(function (p) {
+                return activeCategory === 'All' ? true : p.category === activeCategory;
+            });
+
+            if (activeSort === 'price-asc') {
+                filtered.sort(function (a, b) { return a.price - b.price; });
+            } else if (activeSort === 'price-desc') {
+                filtered.sort(function (a, b) { return b.price - a.price; });
+            } else if (activeSort === 'name') {
+                filtered.sort(function (a, b) { return a.name.localeCompare(b.name); });
+            } else {
+                filtered.sort(function (a, b) { return b.popularity - a.popularity; });
+            }
+
+            return filtered;
+        }
+
+        function renderProducts() {
+            var list = getFilteredProducts();
+
+            productsGrid.innerHTML = list.map(function (product) {
+                var quantity = cart[product.id] || 0;
+                var saveAmount = Math.max(product.oldPrice - product.price, 0);
+
+                return ''
+                    + '<article class="order-product">'
+                    + '  <div class="order-product-media">'
+                    + '    <img src="' + product.image + '" alt="' + product.name + '">'
+                    + '    <span class="order-save-badge">Save &#8377;' + saveAmount + '</span>'
+                    + '  </div>'
+                    + '  <div class="order-product-body">'
+                    + '    <span class="order-category">' + product.category + '</span>'
+                    + '    <h3 class="order-name">' + product.name + '</h3>'
+                    + '    <p class="order-rating"><span class="star">★</span>' + product.rating + ' (' + product.reviews + ')</p>'
+                    + '    <p class="order-unit">' + product.unit + '</p>'
+                    + '    <div class="order-price-row">'
+                    + '      <span class="order-price">&#8377;' + product.price + '</span>'
+                    + '      <span class="order-old-price">&#8377;' + product.oldPrice + '</span>'
+                    + '    </div>'
+                    + '    <div class="order-actions">'
+                    + '      <div class="qty-control">'
+                    + '        <button type="button" onclick="decreaseQty(' + product.id + ')">-</button>'
+                    + '        <span>' + quantity + '</span>'
+                    + '        <button type="button" onclick="increaseQty(' + product.id + ')">+</button>'
+                    + '      </div>'
+                    + '      <button type="button" class="btn-add" onclick="addToCart(' + product.id + ')">Add</button>'
+                    + '    </div>'
+                    + '  </div>'
+                    + '</article>';
+            }).join('');
+        }
+
+        function setCategory(category) {
+            activeCategory = category;
+            renderCategories();
+            renderProducts();
+        }
+
+        function addToCart(productId) {
+            cart[productId] = (cart[productId] || 0) + 1;
+            updateUI();
+        }
+
+        function increaseQty(productId) {
+            cart[productId] = (cart[productId] || 0) + 1;
+            updateUI();
+        }
+
+        function decreaseQty(productId) {
+            if (!cart[productId]) return;
+            cart[productId] = cart[productId] - 1;
+            if (cart[productId] <= 0) {
+                delete cart[productId];
+            }
+            updateUI();
+        }
+
+        function removeFromCart(productId) {
+            delete cart[productId];
+            updateUI();
+        }
+
+        function clearCart() {
+            Object.keys(cart).forEach(function (key) { delete cart[key]; });
+            updateUI();
+        }
+
+        function calculateTotals() {
+            var subtotal = 0;
+            Object.keys(cart).forEach(function (id) {
+                var product = products.find(function (p) { return p.id === Number(id); });
+                if (product) subtotal += product.price * cart[id];
+            });
+
+            var gst = Math.round(subtotal * GST_RATE);
+            return {
+                subtotal: formatMoney(subtotal),
+                gst: gst,
+                total: formatMoney(subtotal + gst)
+            };
+        }
+
+        function renderCart() {
+            var items = Object.keys(cart).map(function (id) {
+                var product = products.find(function (p) { return p.id === Number(id); });
+                return { product: product, qty: cart[id] };
+            }).filter(function (entry) {
+                return entry.product && entry.qty > 0;
+            });
+
+            if (items.length === 0) {
+                cartList.innerHTML = '<div class="cart-empty">Your cart is empty. Add products to begin.</div>';
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            cartList.innerHTML = items.map(function (entry) {
+                var lineTotal = entry.product.price * entry.qty;
+                return ''
+                    + '<div class="cart-item">'
+                    + '  <span class="cart-item-name">' + entry.product.name + '</span>'
+                    + '  <span class="cart-item-meta">x' + entry.qty + '</span>'
+                    + '  <span class="cart-item-price">&#8377;' + lineTotal + '</span>'
+                    + '  <button type="button" class="remove-item" onclick="removeFromCart(' + entry.product.id + ')">x</button>'
+                    + '</div>';
+            }).join('');
+
+            checkoutBtn.disabled = false;
+        }
+
+        function updateSummary() {
+            var totals = calculateTotals();
+            document.getElementById('subtotal').textContent = totals.subtotal;
+            document.getElementById('gst').textContent = totals.gst;
+            document.getElementById('total').textContent = totals.total;
+        }
+
+        function updateUI() {
+            renderProducts();
+            renderCart();
+            updateSummary();
+        }
+
+        function placeOrder() {
+            var fullName = document.getElementById('fullName').value.trim();
+            var phone = document.getElementById('phone').value.trim();
+            var address = document.getElementById('address').value.trim();
+            var deliveryDate = document.getElementById('deliveryDate').value;
+            var deliveryTime = document.getElementById('deliveryTime').value;
+
+            if (!fullName || !phone || !address || !deliveryDate || !deliveryTime) {
+                alert('Please complete all delivery details.');
+                return;
+            }
+
+            if (Object.keys(cart).length === 0) {
+                alert('Please add at least one product to the cart.');
+                return;
+            }
+
+            var orderId = 'NRG' + String(Math.floor(10000 + Math.random() * 90000));
+            var totals = calculateTotals();
+
+            document.getElementById('orderId').textContent = orderId;
+            document.getElementById('billSubtotal').textContent = totals.subtotal;
+            document.getElementById('billGst').textContent = totals.gst;
+            document.getElementById('billTotal').textContent = totals.total;
+
+            document.getElementById('modalDelivery').innerHTML = ''
+                + '<strong>' + fullName + '</strong><br>'
+                + address + '<br>'
+                + phone + '<br>'
+                + 'Delivery: ' + deliveryDate + ', ' + deliveryTime;
+
+            var modalItems = Object.keys(cart).map(function (id) {
+                var product = products.find(function (p) { return p.id === Number(id); });
+                var qty = cart[id];
+                return ''
+                    + '<div class="modal-item">'
+                    + '<span>' + product.name + ' x ' + qty + '</span>'
+                    + '<strong>&#8377;' + (product.price * qty) + '</strong>'
+                    + '</div>';
+            }).join('');
+
+            document.getElementById('modalItems').innerHTML = modalItems;
+            document.getElementById('billModal').classList.add('active');
+            document.getElementById('billModal').setAttribute('aria-hidden', 'false');
+        }
+
+        function closeModal() {
+            document.getElementById('billModal').classList.remove('active');
+            document.getElementById('billModal').setAttribute('aria-hidden', 'true');
+        }
+
+        function scrollToCart() {
+            var target = document.getElementById('orderSidebar');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        var navbar = document.getElementById('navbar');
+        var hamburger = document.getElementById('hamburger');
+        var navMenu = document.getElementById('navMenu');
+
+        function setNavbarOffset() {
+            document.body.style.paddingTop = '76px';
+        }
+
+        window.addEventListener('resize', setNavbarOffset);
+        window.addEventListener('scroll', function () {
+            navbar.classList.toggle('scrolled', window.scrollY > 80);
+        });
+
+        hamburger.addEventListener('click', function () {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('open');
+        });
+
+        document.getElementById('sortSelect').addEventListener('change', function (event) {
+            activeSort = event.target.value;
+            renderProducts();
+        });
+
+        document.getElementById('deliveryDate').min = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+
+        setNavbarOffset();
+        renderCategories();
+        updateUI();
+    </script>
+</body>
+
+</html>
