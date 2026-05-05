@@ -59,11 +59,15 @@
 
     <section class="story" id="our-story">
         <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">Our Story</span>
-                <h2 class="section-title">Built with Hard Work, Served with <span class="highlight">Heart</span></h2>
-                <p class="section-desc">From an early-morning milk route to a trusted local dairy brand, our journey is
-                    driven by honesty, freshness, and the families who believe in us.</p>
+            <div class="story-showcase reveal" aria-label="Our story banner image">
+                <img src="IMAGES/G%20SARAVANAN.jpg" alt="NRG Dairy founder and brand journey banner" loading="eager">
+            </div>
+
+            <div class="story-top-video reveal" aria-label="NRG Dairy full-width story video">
+                <video autoplay muted loop playsinline preload="metadata" aria-label="NRG Dairy products showcase video">
+                    <source src="Video/nrg_dairy_products_14050117_092639033.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
             </div>
 
             <div class="story-grid">
@@ -81,10 +85,6 @@
                         quality. Your trust is our energy, and your health is our priority.
                     </p>
 
-                    <blockquote class="story-quote">
-                        "Quality is not made in one day; it is earned every day before sunrise."
-                    </blockquote>
-
                     <div class="story-kural">
                         <h4>திருக்குறள் - உழைப்பு</h4>
                         <p class="kural-ta">தெய்வத்தான் ஆகா தெனினும் முயற்சிதன்<br>மெய்வருத்தக் கூலி தரும்.</p>
@@ -94,25 +94,44 @@
                 </div>
 
                 <div class="story-gallery reveal" aria-label="NRG Dairy story product visuals">
-                    <article class="story-card">
-                        <img src="image/story-milk.svg" alt="NRG Fresh Milk product visual" loading="lazy">
-                        <div class="story-card-body">
-                            <h4>Fresh Milk</h4>
-                            <p>Collected daily, chilled quickly, and delivered fresh.</p>
-                        </div>
-                    </article>
-                    <article class="story-card">
-                        <img src="image/story-ghee.svg" alt="NRG Pure Ghee product visual" loading="lazy">
-                        <div class="story-card-body">
-                            <h4>Pure Ghee</h4>
-                            <p>Traditional aroma and rich taste from pure cream.</p>
-                        </div>
-                    </article>
-                    <article class="story-card">
-                        <img src="image/story-paneer.svg" alt="NRG Fresh Paneer product visual" loading="lazy">
-                        <div class="story-card-body">
-                            <h4>Fresh Paneer</h4>
-                            <p>Soft, protein-rich paneer prepared with hygiene first.</p>
+                    <article class="story-video-card">
+                        <video class="story-portrait-video" autoplay muted loop playsinline preload="metadata" poster="image/Best.jpg"
+                            aria-label="NRG Dairy Tamil brand video">
+                            <source src="Video/TamilNRG.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <div class="story-video-controls" aria-label="Video Controls">
+                            <button class="story-video-btn js-story-play" type="button" aria-label="Pause video"
+                                title="Pause">
+                                <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                </svg>
+                                <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <rect x="6" y="4" width="4" height="16"></rect>
+                                    <rect x="14" y="4" width="4" height="16"></rect>
+                                </svg>
+                            </button>
+                            <button class="story-video-btn js-story-mute" type="button" aria-label="Unmute video"
+                                title="Unmute">
+                                <svg class="icon-volume" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                                </svg>
+                                <svg class="icon-muted" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                                </svg>
+                            </button>
                         </div>
                     </article>
                 </div>

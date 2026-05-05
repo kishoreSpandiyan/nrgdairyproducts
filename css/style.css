@@ -657,11 +657,51 @@ a {
    OUR STORY SECTION
    ═══════════════════════════════════════════ */
 .story {
-    padding: 100px 0;
+    padding: 0 0 100px;
     background:
         radial-gradient(circle at 10% 12%, rgba(34, 197, 94, 0.12), transparent 28%),
         radial-gradient(circle at 90% 88%, rgba(15, 27, 61, 0.08), transparent 30%),
         linear-gradient(180deg, #f8fdf9 0%, #ffffff 100%);
+}
+
+.story-showcase {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    margin-bottom: 30px;
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+.story-showcase img {
+    width: 100%;
+    height: clamp(320px, 45vw, 620px);
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.story-top-video {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.story-top-video video {
+    width: 100%;
+    height: clamp(220px, 36vw, 440px);
+    display: block;
+    object-fit: cover;
+    object-position: center;
 }
 
 .story-grid {
@@ -704,6 +744,7 @@ a {
     font-weight: 600;
     line-height: 1.7;
 }
+
 
 .story-kural {
     margin-top: 22px;
@@ -784,6 +825,75 @@ a {
     font-size: 0.84rem;
     color: var(--text-light);
     line-height: 1.55;
+}
+
+.story-video-card {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+.story-portrait-video {
+    width: min(100%, 320px);
+    aspect-ratio: 9 / 16;
+    display: block;
+    margin: 0 auto;
+    border-radius: 22px;
+    object-fit: contain;
+    background: #000;
+    box-shadow: 0 16px 36px rgba(15, 27, 61, 0.18);
+}
+
+.story-video-controls {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.story-video-btn {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-radius: 14px;
+    background: linear-gradient(145deg, #ffffff, #f0fdf4);
+    color: #166534;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(22, 163, 74, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.story-video-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 10px 24px rgba(22, 163, 74, 0.28);
+}
+
+.story-video-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.story-video-btn:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+
+.story-video-btn .icon-play,
+.story-video-btn .icon-muted {
+    display: none;
+}
+
+.story-video-btn.is-paused .icon-play,
+.story-video-btn.is-muted .icon-muted {
+    display: block;
+}
+
+.story-video-btn.is-paused .icon-pause,
+.story-video-btn.is-muted .icon-volume {
+    display: none;
 }
 
 /* ═══════════════════════════════════════════
@@ -1354,8 +1464,45 @@ a {
         padding: 24px;
     }
 
+    .story-showcase {
+        width: calc(100% + 48px);
+        left: auto;
+        right: auto;
+        margin-left: -24px;
+        margin-right: -24px;
+        margin-bottom: 18px;
+        border-radius: 0;
+    }
+
+    .story-showcase img {
+        height: auto;
+        max-height: none;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .story-top-video {
+        width: calc(100% + 48px);
+        left: auto;
+        right: auto;
+        margin-left: -24px;
+        margin-right: -24px;
+        margin-bottom: 18px;
+        border-radius: 0;
+        overflow: hidden;
+    }
+
+    .story-top-video video {
+        height: clamp(200px, 42vw, 320px);
+    }
+
+
     .story-card img {
         height: 180px;
+    }
+
+    .story-portrait-video {
+        width: min(100%, 300px);
     }
 
     .value-icon {
@@ -1394,7 +1541,25 @@ a {
     }
 
     .story {
-        padding: 80px 0;
+        padding: 0 0 80px;
+    }
+
+    .story-showcase {
+        margin-bottom: 18px;
+        border-radius: 0;
+    }
+
+    .story-showcase img {
+        height: auto;
+    }
+
+    .story-top-video {
+        margin-bottom: 18px;
+        border-radius: 0;
+    }
+
+    .story-top-video video {
+        height: clamp(180px, 52vw, 260px);
     }
 
     .story-main {
@@ -1403,6 +1568,10 @@ a {
 
     .kural-ta {
         font-size: 1rem;
+    }
+
+    .story-portrait-video {
+        width: min(100%, 260px);
     }
 
     .product-image {

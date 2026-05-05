@@ -322,4 +322,50 @@
         startAutoplay();
     }
 
+    // ═══════════════════════════════════════════
+    // 9. STORY VIDEO CONTROLS — Custom play/pause and mute
+    // ═══════════════════════════════════════════
+    var storyVideoCard = document.querySelector('.story-video-card');
+
+    if (storyVideoCard) {
+        var storyVideo = storyVideoCard.querySelector('.story-portrait-video');
+        var storyPlayBtn = storyVideoCard.querySelector('.js-story-play');
+        var storyMuteBtn = storyVideoCard.querySelector('.js-story-mute');
+
+        if (storyVideo && storyPlayBtn && storyMuteBtn) {
+            function updateStoryVideoButtons() {
+                var isPaused = storyVideo.paused;
+                var isMuted = storyVideo.muted;
+
+                storyPlayBtn.classList.toggle('is-paused', isPaused);
+                storyMuteBtn.classList.toggle('is-muted', isMuted);
+
+                storyPlayBtn.setAttribute('aria-label', isPaused ? 'Play video' : 'Pause video');
+                storyPlayBtn.setAttribute('title', isPaused ? 'Play' : 'Pause');
+                storyMuteBtn.setAttribute('aria-label', isMuted ? 'Unmute video' : 'Mute video');
+                storyMuteBtn.setAttribute('title', isMuted ? 'Unmute' : 'Mute');
+            }
+
+            storyPlayBtn.addEventListener('click', function () {
+                if (storyVideo.paused) {
+                    storyVideo.play();
+                } else {
+                    storyVideo.pause();
+                }
+                updateStoryVideoButtons();
+            });
+
+            storyMuteBtn.addEventListener('click', function () {
+                storyVideo.muted = !storyVideo.muted;
+                updateStoryVideoButtons();
+            });
+
+            storyVideo.addEventListener('play', updateStoryVideoButtons);
+            storyVideo.addEventListener('pause', updateStoryVideoButtons);
+            storyVideo.addEventListener('volumechange', updateStoryVideoButtons);
+
+            updateStoryVideoButtons();
+        }
+    }
+
 })();
